@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 import '../theme/app_theme.dart';
+import 'dashboard_panels.dart';
 
 class DispatchMapPanel extends StatefulWidget {
   const DispatchMapPanel({super.key});
@@ -209,7 +210,7 @@ class _RiderMapPin extends StatelessWidget {
 }
 
 class _KitchenPin extends StatelessWidget {
-  const _KitchenPin({super.key});
+  const _KitchenPin();
 
   @override
   Widget build(BuildContext context) => Column(mainAxisSize: MainAxisSize.min, children: [Container(width: 34, height: 34, decoration: BoxDecoration(color: AltraColors.ink, borderRadius: BorderRadius.circular(12), border: Border.all(color: Colors.white, width: 2), boxShadow: [BoxShadow(color: AltraColors.ink.withOpacity(.2), blurRadius: 10)]), child: const Icon(Icons.restaurant_rounded, color: Colors.white, size: 17)), const SizedBox(height: 4), Container(padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 4), decoration: BoxDecoration(color: Colors.white.withOpacity(.94), borderRadius: BorderRadius.circular(7)), child: const Text('ALTRA KITCHEN', style: TextStyle(fontSize: 7, letterSpacing: .6, fontWeight: FontWeight.w800, color: AltraColors.ink)))]);

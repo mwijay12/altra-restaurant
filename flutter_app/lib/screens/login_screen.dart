@@ -6,6 +6,9 @@ import 'package:url_launcher/url_launcher.dart';
 import '../theme/app_theme.dart';
 import 'dashboard_screen.dart';
 
+const _demoEmail = 'manager@altra.co.tz';
+const _demoPassword = 'Altra2026!';
+
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -14,8 +17,6 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStateMixin {
-  static const _demoEmail = 'manager@altra.co.tz';
-  static const _demoPassword = 'Altra2026!';
   final _formKey = GlobalKey<FormState>();
   final _email = TextEditingController(text: _demoEmail);
   final _password = TextEditingController(text: _demoPassword);
