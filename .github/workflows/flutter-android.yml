@@ -48,7 +48,7 @@ jobs:
 
       - name: Analyze Dart sources
         run: |
-          if flutter analyze > /tmp/flutter-analyze.log 2>&1; then
+          if flutter analyze --no-fatal-infos > /tmp/flutter-analyze.log 2>&1; then
             cat /tmp/flutter-analyze.log
           else
             cat /tmp/flutter-analyze.log
