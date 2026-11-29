@@ -23,10 +23,10 @@ jobs:
         working-directory: flutter_app
     steps:
       - name: Check out source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '17'
@@ -47,7 +47,19 @@ jobs:
         run: dart run flutter_launcher_icons
 
       - name: Analyze Dart sources
-        run: flutter analyze
+        run: |
+          if flutter analyze > /tmp/flutter-analyze.log 2>&1; then
+            cat /tmp/flutter-analyze.log
+          else
+            cat /tmp/flutter-analyze.log
+            python3 - <<'PY'
+          from pathlib import Path
+          output = Path('/tmp/flutter-analyze.log').read_text()[:6000]
+          output = output.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A').replace(':', '%3A')
+          print(f'::error title=Flutter analyzer diagnostics::{output}')
+          PY
+            exit 1
+          fi
 
       - name: Run widget tests
         run: flutter test
