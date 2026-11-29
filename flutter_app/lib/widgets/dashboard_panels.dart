@@ -117,7 +117,10 @@ class SalesChart extends StatelessWidget {
       return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), rangeControls]);
     }),
     const SizedBox(height: 13),
-    const Row(children: [Text('TZS 2,840,000', style: TextStyle(fontSize: 22, color: AltraColors.ink, fontWeight: FontWeight.w800, letterSpacing: -.7)), SizedBox(width: 9), Icon(Icons.trending_up_rounded, color: AltraColors.green, size: 15), Text('12.8%', style: TextStyle(fontSize: 9, color: AltraColors.green, fontWeight: FontWeight.w800))]),
+    const Wrap(spacing: 9, runSpacing: 6, crossAxisAlignment: WrapCrossAlignment.center, children: [
+      Text('TZS 2,840,000', style: TextStyle(fontSize: 22, color: AltraColors.ink, fontWeight: FontWeight.w800, letterSpacing: -.7)),
+      Row(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.trending_up_rounded, color: AltraColors.green, size: 15), SizedBox(width: 5), Text('12.8%', style: TextStyle(fontSize: 9, color: AltraColors.green, fontWeight: FontWeight.w800))]),
+    ]),
     const SizedBox(height: 12),
     SizedBox(height: 138, width: double.infinity, child: CustomPaint(painter: _SalesChartPainter(animateSeed: range == 'Today' ? 0 : range == 'Week' ? 1 : 2))),
     const SizedBox(height: 6),

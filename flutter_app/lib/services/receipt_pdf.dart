@@ -66,7 +66,7 @@ class ReceiptPdf {
                     children: [
                       pw.Text('altra', style: pw.TextStyle(color: PdfColors.white, fontSize: 22, fontWeight: pw.FontWeight.bold)),
                       pw.SizedBox(height: 3),
-                      pw.Text('RESTAURANT STUDIO  ·  DAR ES SALAAM', style: pw.TextStyle(color: PdfColor.fromHex('#F6B08E'), fontSize: 7, letterSpacing: 1.1)),
+                      pw.Text('RESTAURANT STUDIO  |  DAR ES SALAAM', style: pw.TextStyle(color: PdfColor.fromHex('#F6B08E'), fontSize: 7, letterSpacing: 1.1)),
                     ],
                   ),
                 ),
@@ -84,7 +84,7 @@ class ReceiptPdf {
             child: pw.Column(children: [
               _detailRow('Order reference', orderId, ink, muted),
               pw.SizedBox(height: 9),
-              _detailRow('Date · EAT', '$date · $time', ink, muted),
+              _detailRow('Date - EAT', '$date - $time', ink, muted),
               pw.SizedBox(height: 9),
               _detailRow('Customer', customer, ink, muted),
               pw.SizedBox(height: 9),
@@ -124,7 +124,7 @@ class ReceiptPdf {
             ]),
           ),
           pw.SizedBox(height: 12),
-          pw.Text('DEMO RECEIPT · SAMPLE DATA ONLY · NOT A TAX INVOICE', textAlign: pw.TextAlign.center, style: pw.TextStyle(color: muted, fontSize: 6.5, letterSpacing: .6)),
+          pw.Text('DEMO RECEIPT - SAMPLE DATA ONLY - NOT A TAX INVOICE', textAlign: pw.TextAlign.center, style: pw.TextStyle(color: muted, fontSize: 6.5, letterSpacing: .6)),
         ],
       ),
     ));
