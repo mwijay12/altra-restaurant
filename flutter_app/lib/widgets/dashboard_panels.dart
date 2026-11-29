@@ -88,10 +88,34 @@ class SalesChart extends StatelessWidget {
   final ValueChanged<String> onRangeChanged;
   @override
   Widget build(BuildContext context) => PanelCard(padding: const EdgeInsets.fromLTRB(19, 18, 19, 14), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [Text('Sales overview', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, letterSpacing: -.2)), SizedBox(height: 4), Text('Revenue through the day', style: TextStyle(fontSize: 10, color: AltraColors.muted))])),
-      Container(padding: const EdgeInsets.all(3), decoration: BoxDecoration(color: AltraColors.cream, borderRadius: BorderRadius.circular(10)), child: Row(children: ['Today', 'Week', 'Month'].map((item) => GestureDetector(onTap: () => onRangeChanged(item), child: AnimatedContainer(duration: const Duration(milliseconds: 180), padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6), decoration: BoxDecoration(color: range == item ? Colors.white : Colors.transparent, borderRadius: BorderRadius.circular(8)), child: Text(item, style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: range == item ? AltraColors.ink : AltraColors.muted))))).toList())),
-    ]),
+    LayoutBuilder(builder: (context, constraints) {
+      const title = Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text('Sales overview', style: TextStyle(fontSize: 14, fontWeight: FontWeight.w800, letterSpacing: -.2)),
+        SizedBox(height: 4),
+        Text('Revenue through the day', style: TextStyle(fontSize: 10, color: AltraColors.muted)),
+      ]);
+      final rangeControls = Container(
+        padding: const EdgeInsets.all(3),
+        decoration: BoxDecoration(color: AltraColors.cream, borderRadius: BorderRadius.circular(10)),
+        child: Row(mainAxisSize: MainAxisSize.min, children: ['Today', 'Week', 'Month'].map((item) => GestureDetector(
+          onTap: () => onRangeChanged(item),
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 180),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 6),
+            decoration: BoxDecoration(color: range == item ? Colors.white : Colors.transparent, borderRadius: BorderRadius.circular(8)),
+            child: Text(item, style: TextStyle(fontSize: 9, fontWeight: FontWeight.w700, color: range == item ? AltraColors.ink : AltraColors.muted)),
+          ),
+        )).toList()),
+      );
+      if (constraints.maxWidth < 370) {
+        return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          title,
+          const SizedBox(height: 8),
+          Align(alignment: Alignment.centerRight, child: rangeControls),
+        ]);
+      }
+      return Row(crossAxisAlignment: CrossAxisAlignment.start, children: [Expanded(child: title), rangeControls]);
+    }),
     const SizedBox(height: 13),
     const Row(children: [Text('TZS 2,840,000', style: TextStyle(fontSize: 22, color: AltraColors.ink, fontWeight: FontWeight.w800, letterSpacing: -.7)), SizedBox(width: 9), Icon(Icons.trending_up_rounded, color: AltraColors.green, size: 15), Text('12.8%', style: TextStyle(fontSize: 9, color: AltraColors.green, fontWeight: FontWeight.w800))]),
     const SizedBox(height: 12),

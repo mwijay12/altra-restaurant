@@ -86,10 +86,15 @@ class _LoginScreenState extends State<LoginScreen> with SingleTickerProviderStat
             Row(children: [
               Container(width: 38, height: 38, decoration: BoxDecoration(color: AltraColors.orange, borderRadius: BorderRadius.circular(13)), child: const Center(child: Text('A', style: TextStyle(color: Colors.white, fontSize: 23, fontWeight: FontWeight.w900)))),
               const SizedBox(width: 10), const Text('altra', style: TextStyle(color: Colors.white, fontSize: 21, fontWeight: FontWeight.w800, letterSpacing: -1.2)),
-              const SizedBox(width: 9), Container(width: 1, height: 18, color: Colors.white.withOpacity(.2)),
-              const SizedBox(width: 9), Text('STUDIO', style: TextStyle(color: Colors.white.withOpacity(.48), fontSize: 9, letterSpacing: 1.8, fontWeight: FontWeight.w700)),
+              if (!compact) ...[
+                const SizedBox(width: 9), Container(width: 1, height: 18, color: Colors.white.withOpacity(.2)),
+                const SizedBox(width: 9), Text('STUDIO', style: TextStyle(color: Colors.white.withOpacity(.48), fontSize: 9, letterSpacing: 1.8, fontWeight: FontWeight.w700)),
+              ],
               const Spacer(),
-              TextButton.icon(onPressed: _visitMainSite, icon: const Icon(Icons.arrow_outward_rounded, size: 14), label: const Text('Main site', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)), style: TextButton.styleFrom(foregroundColor: Colors.white.withOpacity(.8))),
+              if (compact)
+                IconButton(tooltip: 'Open Altra website', onPressed: _visitMainSite, icon: const Icon(Icons.arrow_outward_rounded, size: 18), color: Colors.white.withOpacity(.8))
+              else
+                TextButton.icon(onPressed: _visitMainSite, icon: const Icon(Icons.arrow_outward_rounded, size: 14), label: const Text('Main site', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700)), style: TextButton.styleFrom(foregroundColor: Colors.white.withOpacity(.8))),
             ]),
             SizedBox(height: compact ? 38 : 56),
             FadeTransition(opacity: _fade, child: SlideTransition(position: _rise, child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 470), child: _GlassLoginCard(
