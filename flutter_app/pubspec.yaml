@@ -1,0 +1,33 @@
+name: altra_admin
+
+description: Premium Altra restaurant operations dashboard for Flutter.
+publish_to: none
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  url_launcher: ^6.3.2
+  shared_preferences: ^2.5.3
+  pdf: ^3.11.3
+  printing: ^5.14.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_launcher_icons: ^0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: assets/branding/altra-app-icon.png
+  adaptive_icon_background: '#F15B2A'
+  adaptive_icon_foreground: assets/branding/altra-icon-foreground.png
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/images/altra-food-feature.jpg
