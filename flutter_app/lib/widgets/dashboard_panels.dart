@@ -255,11 +255,11 @@ class _OrderRow extends StatelessWidget {
   final bool editable;
 
   Widget _statusChip(Color background, Color foreground, {bool showArrow = false}) => Container(
-    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 5),
+    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 5),
     decoration: BoxDecoration(color: background, borderRadius: BorderRadius.circular(8)),
     child: Row(mainAxisSize: MainAxisSize.min, children: [
-      Text(order.status, style: TextStyle(color: foreground, fontSize: 8, fontWeight: FontWeight.w700)),
-      if (showArrow) ...[const SizedBox(width: 3), Icon(Icons.expand_more_rounded, size: 11, color: foreground)],
+      Text(order.status, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: foreground, fontSize: 7.5, fontWeight: FontWeight.w700)),
+      if (showArrow) ...[const SizedBox(width: 2), Icon(Icons.expand_more_rounded, size: 10, color: foreground)],
     ]),
   );
 
