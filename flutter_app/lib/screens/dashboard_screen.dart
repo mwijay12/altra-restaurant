@@ -276,7 +276,7 @@ class _MobileNav extends StatelessWidget {
 }
 
 class _OverviewPage extends StatelessWidget {
-  const _OverviewPage({super.key, required this.compact, required this.ownerName, required this.range, required this.onRangeChanged, required this.onOrders});
+  const _OverviewPage({required this.compact, required this.ownerName, required this.range, required this.onRangeChanged, required this.onOrders});
   final bool compact;
   final String ownerName;
   final String range;
@@ -286,7 +286,7 @@ class _OverviewPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final narrow = MediaQuery.sizeOf(context).width < 760;
-    return SingleChildScrollView(key: key, padding: EdgeInsets.fromLTRB(compact ? 18 : 34, 26, compact ? 18 : 34, 38), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1480), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+    return SingleChildScrollView(padding: EdgeInsets.fromLTRB(compact ? 18 : 34, 26, compact ? 18 : 34, 38), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1480), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       _PageHeading(title: 'Good evening, $ownerName', subtitle: 'Here’s what’s cooking at Altra today.', right: _RangePicker(value: range, onChanged: onRangeChanged)),
       const SizedBox(height: 23),
       const WelcomeBanner(),
@@ -312,13 +312,13 @@ class _OverviewPage extends StatelessWidget {
 }
 
 class _SectionPage extends StatelessWidget {
-  const _SectionPage({super.key, required this.title, required this.eyebrow, required this.subtitle, required this.child});
+  const _SectionPage({required this.title, required this.eyebrow, required this.subtitle, required this.child});
   final String title;
   final String eyebrow;
   final String subtitle;
   final Widget child;
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(key: key, padding: const EdgeInsets.fromLTRB(30, 28, 30, 42), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1480), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+  Widget build(BuildContext context) => SingleChildScrollView(padding: const EdgeInsets.fromLTRB(30, 28, 30, 42), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1480), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(eyebrow, style: const TextStyle(fontSize: 9, color: AltraColors.orange, fontWeight: FontWeight.w800, letterSpacing: 1.8)),
     const SizedBox(height: 8), Text(title, style: Theme.of(context).textTheme.headlineLarge), const SizedBox(height: 5), Text(subtitle, style: Theme.of(context).textTheme.bodyMedium), const SizedBox(height: 24), child,
   ]))));
@@ -447,7 +447,7 @@ Future<void> _showSettings(BuildContext context, {required String userEmail, Voi
   showDialog<void>(context: context, builder: (dialogContext) => StatefulBuilder(builder: (context, setDialogState) => AlertDialog(
     title: const Text('Restaurant settings'),
     content: Column(mainAxisSize: MainAxisSize.min, children: [
-      const ListTile(contentPadding: EdgeInsets.zero, leading: CircleAvatar(backgroundColor: AltraColors.paleOrange, child: Icon(Icons.storefront_rounded, color: AltraColors.orange)), title: Text('Altra Kitchen', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)), subtitle: Text('$userEmail · Demo session', style: TextStyle(fontSize: 11))),
+      ListTile(contentPadding: EdgeInsets.zero, leading: const CircleAvatar(backgroundColor: AltraColors.paleOrange, child: Icon(Icons.storefront_rounded, color: AltraColors.orange)), title: const Text('Altra Kitchen', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 14)), subtitle: Text('$userEmail · Demo session', style: const TextStyle(fontSize: 11)),
       const Divider(),
       SwitchListTile(contentPadding: EdgeInsets.zero, value: orderAlerts, onChanged: (value) { setDialogState(() => orderAlerts = value); _persistSetting('order-alerts', value); }, title: const Text('New order alerts', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)), subtitle: const Text('Stay in the loop as orders arrive', style: TextStyle(fontSize: 10))),
       SwitchListTile(contentPadding: EdgeInsets.zero, value: soundOn, onChanged: (value) { setDialogState(() => soundOn = value); _persistSetting('kitchen-sounds', value); }, title: const Text('Kitchen sounds', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)), subtitle: const Text('A gentle chime for new tickets', style: TextStyle(fontSize: 10))),

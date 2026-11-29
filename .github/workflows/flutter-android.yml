@@ -54,9 +54,12 @@ jobs:
             cat /tmp/flutter-analyze.log
             python3 - <<'PY'
           from pathlib import Path
-          output = Path('/tmp/flutter-analyze.log').read_text()[:6000]
-          output = output.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A').replace(':', '%3A')
-          print(f'::error title=Flutter analyzer diagnostics::{output}')
+          import re
+          lines = Path('/tmp/flutter-analyze.log').read_text().splitlines()
+          diagnostics = [line.strip() for line in lines if re.search(r'\b(error|warning)\s+•', line)]
+          report = '\n'.join(diagnostics) or '\n'.join(lines[-20:])
+          report = report[:6000].replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A').replace(':', '%3A')
+          print(f'::error title=Flutter analyzer diagnostics::{report}')
           PY
             exit 1
           fi
