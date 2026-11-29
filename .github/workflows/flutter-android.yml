@@ -65,7 +65,19 @@ jobs:
           fi
 
       - name: Run widget tests
-        run: flutter test
+        run: |
+          if flutter test > /tmp/flutter-test.log 2>&1; then
+            cat /tmp/flutter-test.log
+          else
+            cat /tmp/flutter-test.log
+            python3 - <<'PY'
+          from pathlib import Path
+          output = '\\n'.join(Path('/tmp/flutter-test.log').read_text().splitlines()[-60:])[:6000]
+          output = output.replace('%', '%25').replace('\\r', '%0D').replace('\\n', '%0A').replace(':', '%3A')
+          print(f'::error title=Flutter test diagnostics::{output}')
+          PY
+            exit 1
+          fi
 
       - name: Build release APK
         run: flutter build apk --release
