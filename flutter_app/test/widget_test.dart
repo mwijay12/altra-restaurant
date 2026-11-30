@@ -37,5 +37,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Good evening, Manager'), findsOneWidget);
+    expect(find.text('ALTRA STUDIO'), findsOneWidget);
+    expect(find.text('DEMO ENVIRONMENT'), findsOneWidget);
   });
 }

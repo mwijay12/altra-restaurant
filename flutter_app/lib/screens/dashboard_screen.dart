@@ -96,7 +96,7 @@ class _DashboardScreenState extends State<DashboardScreen> with SingleTickerProv
     const _SectionPage(title: 'Menu studio', eyebrow: 'YOUR LINEUP', subtitle: 'Keep the favourites fresh and the margins healthy.', child: MenuPanel()),
     const _SectionPage(title: 'People first', eyebrow: 'YOUR COMMUNITY', subtitle: 'A little care turns first orders into regulars.', child: CustomersPanel()),
     _SectionPage(title: 'Reports & analytics', eyebrow: 'THE BIG PICTURE', subtitle: 'Clear performance reports for a fast-moving Dar es Salaam service floor.', child: AnalyticsPanel(range: _range, onRangeChanged: (value) => setState(() => _range = value))),
-    const _SectionPage(title: 'Live dispatch', eyebrow: 'DAR ES SALAAM', subtitle: 'A neighbourhood-first view of sample orders and delivery riders.', child: DispatchMapPanel()),
+    _SectionPage(title: 'Dispatch map', eyebrow: 'SERVICE AREA · DAR ES SALAAM', subtitle: 'Mapped neighbourhoods, an operational sample queue and clearly labelled rider records.', child: _LazyDispatchPanel(active: _selected == 5)),
   ];
 }
 
@@ -275,6 +275,27 @@ class _MobileNav extends StatelessWidget {
   );
 }
 
+class _LazyDispatchPanel extends StatefulWidget {
+  const _LazyDispatchPanel({required this.active});
+  final bool active;
+
+  @override
+  State<_LazyDispatchPanel> createState() => _LazyDispatchPanelState();
+}
+
+class _LazyDispatchPanelState extends State<_LazyDispatchPanel> {
+  late bool _hasOpened = widget.active;
+
+  @override
+  void didUpdateWidget(covariant _LazyDispatchPanel oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.active) _hasOpened = true;
+  }
+
+  @override
+  Widget build(BuildContext context) => _hasOpened ? const DispatchMapPanel() : const SizedBox.shrink();
+}
+
 class _OverviewPage extends StatelessWidget {
   const _OverviewPage({required this.compact, required this.ownerName, required this.range, required this.onRangeChanged, required this.onOrders});
   final bool compact;
@@ -307,6 +328,8 @@ class _OverviewPage extends StatelessWidget {
       const SizedBox(height: 20),
       if (narrow) const MenuPanel(editable: false) else Row(crossAxisAlignment: CrossAxisAlignment.start, children: const [Expanded(child: MenuPanel(editable: false)), SizedBox(width: 18), Expanded(child: InsightCard())]),
       if (narrow) ...[const SizedBox(height: 18), const InsightCard()],
+      const SizedBox(height: 36),
+      const _WorkspaceFooter(),
     ]))));
   }
 }
@@ -321,7 +344,57 @@ class _SectionPage extends StatelessWidget {
   Widget build(BuildContext context) => SingleChildScrollView(padding: const EdgeInsets.fromLTRB(30, 28, 30, 42), child: Center(child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 1480), child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
     Text(eyebrow, style: const TextStyle(fontSize: 9, color: AltraColors.orange, fontWeight: FontWeight.w800, letterSpacing: 1.8)),
     const SizedBox(height: 8), Text(title, style: Theme.of(context).textTheme.headlineLarge), const SizedBox(height: 5), Text(subtitle, style: Theme.of(context).textTheme.bodyMedium), const SizedBox(height: 24), child,
+    const SizedBox(height: 36),
+    const _WorkspaceFooter(),
   ]))));
+}
+
+class _WorkspaceFooter extends StatelessWidget {
+  const _WorkspaceFooter();
+
+  @override
+  Widget build(BuildContext context) => Container(
+        width: double.infinity,
+        padding: const EdgeInsets.only(top: 18),
+        decoration: const BoxDecoration(border: Border(top: BorderSide(color: AltraColors.line))),
+        child: LayoutBuilder(builder: (context, constraints) {
+          final compact = constraints.maxWidth < 520;
+          final brand = Row(mainAxisSize: MainAxisSize.min, children: [
+            Container(width: 30, height: 30, decoration: BoxDecoration(color: AltraColors.ink, borderRadius: BorderRadius.circular(9)), child: const Center(child: Text('A', style: TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w900)))),
+            const SizedBox(width: 9),
+            const Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text('ALTRA STUDIO', style: TextStyle(fontSize: 9, color: AltraColors.ink, fontWeight: FontWeight.w800, letterSpacing: 1.1)),
+              SizedBox(height: 3),
+              Text('Restaurant operations', style: TextStyle(fontSize: 8, color: AltraColors.muted)),
+            ]),
+          ]);
+          final demo = Container(
+            padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 6),
+            decoration: BoxDecoration(color: const Color(0xFFF1F2EF), borderRadius: BorderRadius.circular(6), border: Border.all(color: AltraColors.line)),
+            child: const Row(mainAxisSize: MainAxisSize.min, children: [
+              Icon(Icons.info_outline_rounded, size: 11, color: AltraColors.muted),
+              SizedBox(width: 5),
+              Text('DEMO ENVIRONMENT', style: TextStyle(fontSize: 7, color: AltraColors.muted, fontWeight: FontWeight.w800, letterSpacing: .7)),
+            ]),
+          );
+          if (compact) return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            brand,
+            const SizedBox(height: 12),
+            demo,
+            const SizedBox(height: 8),
+            const Text('Sample data only · Not connected to live orders, payments or GPS.', style: TextStyle(fontSize: 8, height: 1.45, color: AltraColors.muted)),
+            const SizedBox(height: 6),
+            const Text('Dar es Salaam, Tanzania', style: TextStyle(fontSize: 8, color: AltraColors.muted)),
+          ]);
+          return Row(crossAxisAlignment: CrossAxisAlignment.center, children: [
+            brand,
+            const Spacer(),
+            const Flexible(child: Text('Sample data only · Not connected to live orders, payments or GPS.', textAlign: TextAlign.right, style: TextStyle(fontSize: 8, height: 1.45, color: AltraColors.muted))),
+            const SizedBox(width: 14),
+            demo,
+          ]);
+        }),
+      );
 }
 
 class _PageHeading extends StatelessWidget {
